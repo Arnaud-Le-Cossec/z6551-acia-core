@@ -1,0 +1,2 @@
+/usr/bin/ar qc libz6551_acia_core.a CMakeFiles/z6551_acia_core.dir/z6551.o
+/usr/bin/ranlib libz6551_acia_core.a

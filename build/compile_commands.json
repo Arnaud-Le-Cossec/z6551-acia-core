@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/nono/cpp_workbench/z6551-acia-core/build/src",
+  "command": "/usr/bin/gcc  -I/home/nono/cpp_workbench/z6551-acia-core/include -g -o CMakeFiles/z6551_acia_core.dir/z6551.o -c /home/nono/cpp_workbench/z6551-acia-core/src/z6551.c",
+  "file": "/home/nono/cpp_workbench/z6551-acia-core/src/z6551.c",
+  "output": "src/CMakeFiles/z6551_acia_core.dir/z6551.o"
+}
+]
