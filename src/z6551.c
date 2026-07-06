@@ -13,6 +13,7 @@
 */
 
 #include "z6551.h"
+#include "console.h"
 
 //*****************************************************************************
 // Private functions
@@ -71,6 +72,7 @@ uint8_t z6551_read(z6551_acia_t* acia_s, z6551_register_select_t register_select
     {
         case TX_RX:
             /* Access RX register */
+            acia_s->reg.status.rx_full_flag = 0;
             return acia_s->reg.rx;
         case RST_STA:
             /* Read Status register*/
@@ -140,11 +142,18 @@ void z6551_write(z6551_acia_t* acia_s, z6551_register_select_t register_select, 
 
 int z6551_step(z6551_acia_t* acia_s) {
 
-    /* Process RX TX */
+    /* Process TX */
     if(acia_s->reg.tx != 0){
         printf("%c", (char)acia_s->reg.tx);
         acia_s->reg.tx = 0;
         acia_s->reg.status.tx_empty_flag = 1;
+    }
+
+    /* Process RX */
+    if (kbhit()) {
+        char ch = getchar();
+        acia_s->reg.rx = ch;
+        acia_s->reg.status.rx_full_flag = 1;
     }
 
     return 1;
