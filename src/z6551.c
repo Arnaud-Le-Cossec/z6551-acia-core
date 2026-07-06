@@ -74,31 +74,31 @@ uint8_t z6551_read(z6551_acia_t* acia_s, z6551_register_select_t register_select
             return acia_s->reg.rx;
         case RST_STA:
             /* Read Status register*/
-            return (uint8_t)(
-                acia_s->reg.status.parity_error_flag ||
-                acia_s->reg.status.framing_error_flag << 1 ||
-                acia_s->reg.status.overrun_error_flag << 2 ||
-                acia_s->reg.status.rx_full_flag << 3 ||
-                acia_s->reg.status.tx_empty_flag << 4 ||
-                acia_s->reg.status.dcd_flag << 5 ||
-                acia_s->reg.status.dsr_flag << 6 ||
+            return  (uint8_t)(
+                acia_s->reg.status.parity_error_flag |
+                acia_s->reg.status.framing_error_flag << 1 |
+                acia_s->reg.status.overrun_error_flag << 2 |
+                acia_s->reg.status.rx_full_flag << 3 |
+                acia_s->reg.status.tx_empty_flag << 4 |
+                acia_s->reg.status.dcd_flag << 5 |
+                acia_s->reg.status.dsr_flag << 6 |
                 acia_s->reg.status.irq_flag << 7
             );
         case CMD:
             /* Read Command register*/
             return (uint8_t)(
-                acia_s->reg.command.data_terminal_ready_flag ||
-                acia_s->reg.command.rx_irq_enable_flag << 1 ||
-                acia_s->reg.command.tx_controls << 2 ||
-                acia_s->reg.command.echo_mode_flag << 4 ||
+                acia_s->reg.command.data_terminal_ready_flag |
+                acia_s->reg.command.rx_irq_enable_flag << 1 |
+                acia_s->reg.command.tx_controls << 2 |
+                acia_s->reg.command.echo_mode_flag << 4 |
                 acia_s->reg.command.parity_check_controls << 5
             );
         case CTL:
             /* Read Control register*/
             return (uint8_t)(
-                acia_s->reg.control.baudrate ||
-                acia_s->reg.control.clock_source << 4 ||
-                acia_s->reg.control.word_length << 5 ||
+                acia_s->reg.control.baudrate |
+                acia_s->reg.control.clock_source << 4 |
+                acia_s->reg.control.word_length << 5 |
                 acia_s->reg.control.stop_bits << 7
             );
         default:
